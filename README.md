@@ -111,7 +111,7 @@ Add this to the end of `~/.bashrc`, and adjust the path if your folder is elsewh
 
 ```bash
 if ! pgrep -f "server.jar" >/dev/null && [ -t 0 ]; then
-  /workspaces/minecraft-server/minecraft_servers/start.sh
+  /workspaces/minecraft-server/start.sh
 fi
 ```
 
@@ -134,20 +134,3 @@ The script uses `-Xmx9G -Xms6G`, which suits the 16 GB Codespace machine. On a s
 | `playitd error: Failed to bind to socket` | The `/run/playit` folder is missing or not owned by you. Create it and `chown` it. |
 | `No key dimensions in MapLike` | The world's `level.dat` is corrupted. Rename the world folder to let the server make a new one, or restore `level.dat_old`. |
 | Class file version error | The Java version is too old for that Minecraft version. Install a newer Java. |
-| Git push rejected for a large file | GitHub rejects files over 100 MB. Keep worlds and jars out of git. |
-
-## Git hygiene
-
-`.gitignore` should contain:
-
-```
-world*/
-logs/
-*.jar
-libraries/
-versions/
-cache/
-crash-reports/
-```
-
-Worlds grow past GitHub's 100 MB file limit quickly, so back them up somewhere other than git.
