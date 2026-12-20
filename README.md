@@ -30,7 +30,29 @@ java -version
 - 1.20.1 needs Java 17 or newer
 - 26.4.1 needs Java 21 or newer
 
-### 4. Install and claim playit
+### 2. Update your system
+
+On Debian-based systems,
+
+```bash
+sudo apt update && sudo apt full-upgrade
+```
+
+### 3. Download OpenJDK and Playit.gg
+
+To install OpenJDK 21,
+
+```bash
+sudo apt install openjdk-21-jdk
+```
+
+Then, run
+
+```bash
+curl -fsSL https://packages.playit.gg/install.sh | bash
+```
+
+### 4. Claim playit
 
 ```bash
 playit
