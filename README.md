@@ -10,14 +10,12 @@ A Java Edition Minecraft server that runs inside a GitHub Codespace and is made 
 minecraft_servers/
   start.sh          # asks for a version, starts playit, launches the server
   1.20.1/
-    server.jar      # not committed, download it (see below)
+    server.jar     
   26.4.1/
-    server.jar      # not committed, download it (see below)
+    server.jar      
 .gitignore
 README.md
 ```
-
-Each version has its own folder so its world, `server.properties` and `eula.txt` stay separate. Never share one folder between versions: a newer version upgrades the world, and an older server can no longer load it.
 
 ## First-time setup
 
@@ -29,26 +27,8 @@ Check what you have:
 java -version
 ```
 
-- 1.20.1 needs Java 17 or newer (Java 21 works).
-- Check Mojang's release notes for the Java version that 26.4.1 requires. It may be newer than 21.
-
-### 2. Download the server jars
-
-Put each jar in its version folder and name it `server.jar`.
-
-```bash
-cd minecraft_servers
-mkdir -p 1.20.1 26.4.1
-curl -o 1.20.1/server.jar https://piston-data.mojang.com/v1/objects/84194a2f286ef7c14ed7ce0090dba59902951553/server.jar
-```
-
-For 26.4.1, get the server jar link from the official Minecraft download page or the version manifest, then use the same `curl -o 26.4.1/server.jar <url>` pattern.
-
-A vanilla jar is roughly 50 MB. If the file is 0 bytes, the download failed.
-
-### 3. Accept the EULA
-
-Run each server once so it creates `eula.txt`, then set `eula=true` in that file.
+- 1.20.1 needs Java 17 or newer
+- 26.4.1 needs Java 21 or newer
 
 ### 4. Install and claim playit
 
@@ -123,20 +103,11 @@ Stop the Codespace from the GitHub dashboard when you finish, so you do not use 
 
 The script uses `-Xmx9G -Xms6G`, which suits the 16 GB Codespace machine. On a smaller machine, lower both values. Run `free -h` to see how much memory you have.
 
-## Notes and limits
-
-- **Quota:** free GitHub accounts get a limited number of Codespaces core-hours per month.
-- **Not 24/7:** an idle Codespace stops, and the server and tunnel stop with it. Run `./start.sh` again after restarting.
-- **One version at a time:** both versions use port 25565, and the tunnel points at that port.
-- **Terms:** check GitHub's terms of service before relying on Codespaces as a public game host.
-- **Offline mode:** if `online-mode` is `false` in `server.properties`, anyone can join under any username. Use a whitelist or set it to `true`.
-- **Warnings:** the `sun.misc.Unsafe` lines in the log come from a bundled library and are harmless.
-
 ## Troubleshooting
 
 | Problem | Likely cause and fix |
 | --- | --- |
-| `error get sock opt` on the github.dev address | Codespaces forwarded ports only carry HTTP. Join through the playit address. |
+| `error getsockopt` on the github.dev address | Codespaces forwarded ports only carry HTTP. Join through the playit address. |
 | `systemctl` says systemd is not running | Codespaces has no systemd. Run `playitd` yourself, as `start.sh` does. |
 | `playitd error: Failed to bind to socket` | The `/run/playit` folder is missing or not owned by you. Create it and `chown` it. |
 | `No key dimensions in MapLike` | The world's `level.dat` is corrupted. Rename the world folder to let the server make a new one, or restore `level.dat_old`. |
